@@ -5,7 +5,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -145,7 +145,7 @@ public class LetterBlockMod implements ModInitializer {
         }
 
         // Registry path (masalan: netherrack, nether_bricks)
-        ResourceLocation key = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        var key = BuiltInRegistries.BLOCK.getKey(state.getBlock());
         if (key != null) {
             String path = key.getPath().toUpperCase(Locale.ROOT);
             return !path.isEmpty() && path.charAt(0) == target;
